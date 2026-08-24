@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "cypress": "^15.18.0"
+  },
+  "scripts": {
+    "test": "cypress run",
+    "test:ui": "cypress run --spec \"cypress/e2e/features/**/*.feature\" --env tags=@ui --headless --browser chrome",
+    "test:ui:smoke": "cypress run --spec \"cypress/e2e/features/**/*.feature\" --env tags=@smoke --headless --browser chrome",
+    "test:ui:regression": "cypress run --spec \"cypress/e2e/features/**/*.feature\" --env tags=@regression --headless --browser chrome",
+    "test:ui:negative": "cypress run --spec \"cypress/e2e/features/**/*.feature\" --env tags=@negative --headless --browser chrome",
+    "test:all": "cypress run --spec \"cypress/e2e/features/**/*.feature\""
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^26.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.{js,ts}"
+    ]
+  }
+}
